@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\VC_SVU\SVU.csproj" />
+    <ProjectReference Include="..\SVU\SVU.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="ConsoleApp1/ConsoleApp1.csproj" />
-  <Project Path="VC_SVU/SVU.csproj" Id="c1f93f00-eed9-4768-9490-dd442ea11a38" />
+  <Project Path="SVU/SVU.csproj" />
 </Solution>
