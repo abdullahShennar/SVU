@@ -8,34 +8,44 @@ using System.Collections.Generic;
 using SVU.Models;
 using SVU;
 using SVU.Services;
+using DBSqlite.Data;
+using DBSqlite;
 
 class Program
 {
     static async Task Main(string[] args)
     {
-        Console.Write("Enter user Name: ");
-        var userName = Console.ReadLine();
-        Console.Write("Enter Password: ");
-        var Password = Console.ReadLine();
-        UserData userData = new()
-        {
-
-            UserName = userName??="",
-            Password = Password??="",
-        };
-        var builder = new CoursesGetter(userData);
+        var builder = new SVUAppWithSqlite();
         var app = await builder.Build();
-        if (app.Status == CoursesGetter.Statments.Success)
+        if (app.Status == Statments.NoData)
         {
-            ConsolePrint(app.Courses);
+            // --- Logic for NEW User Data ---
+            Console.Write("Enter user Name: ");
+            var userName = Console.ReadLine();
+            Console.Write("Enter Password: ");
+            var password = Console.ReadLine();
+
+            // Create UserData object
+            UserData a = new()
+            {
+                UserName = userName ??= "",
+                Password = password ??= ""
+            };
+            await app.UpdateData(a);
+
+        }
+
+        if (app.Status == Statments.Success)
+        {
+            ConsolePrint(app.GetCourses());
         }
         else
         {
-            Console.WriteLine(app.Status.GetDetails()); 
+            Console.WriteLine(app.Status.GetDetails());
         }
-
+        
     }
-    
+
     static void ConsolePrint(IEnumerable<Course>? db)
     {
         if (db == null) return;
@@ -43,6 +53,7 @@ class Program
         {
             Console.WriteLine($"{a.Name},{a.Code},{a.Season},{a.HWDegree},{a.EXDegree},{a.FinalDegree},{a.ClassNumber}");
         }
+        Console.WriteLine("\nPress Enter to exit...");
         Console.ReadLine();
     }
 }

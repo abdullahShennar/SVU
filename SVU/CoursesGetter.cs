@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Net.Http.Headers;
 using SVU.Models;
+using SVU.Services;
 
 namespace SVU
 {
@@ -14,15 +15,7 @@ namespace SVU
         public IEnumerable<Course>? Courses { get; set; }
         public Statments Status { get; private set; } = Statments.Success;
 
-        public enum Statments
-        {
-            [Display(Name = "Courses Got Seccisfully")]
-            Success,
-            [Display(Name = "No Internet Connection")]
-            NoInternetConnection,
-            [Display(Name = "Log In Failed")]
-            LogInFailed,
-        }
+        
 
         public CoursesGetter(string userName, string Password)
         {
