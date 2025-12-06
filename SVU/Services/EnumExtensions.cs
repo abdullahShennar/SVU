@@ -8,7 +8,7 @@ namespace SVU.Services
 {
     public static class EnumExtensions
     {
-        public static string GetDetails(this CoursesGetter.Statments enumValue)
+        public static string GetDetails(this Statments enumValue)
         {
             return enumValue.GetType()
                 .GetMember(enumValue.ToString())
